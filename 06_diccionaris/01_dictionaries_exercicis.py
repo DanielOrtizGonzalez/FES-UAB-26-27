@@ -6,6 +6,16 @@
 # Crea un diccionari anomenat estudiant amb les claus "nom", "edat" i "assignatures"
 # (aquesta última, una llista amb tres assignatures). Imprimeix-lo.
 
+nom = input("Introdueix el nom de l'estudiant: ")
+edat = int(input("Introdueix l'edat de l'estudiant: "))
+assignatures = input("Introdueix tres assignatures separades per comes: ").split(",")
+estudiant = {
+    "nom": nom,
+    "edat": edat,
+    "assignatures": assignatures
+}
+print(estudiant)
+
 # Exercici 2: Accedir i modificar
 # Imprimeix la segona assignatura de l'estudiant i canvia'n l'edat a un valor nou.
 
