@@ -13,6 +13,10 @@ x = 3.0
 y = 4.0
 # TODO: escriu les importacions i els càlculs.
 
+matematiques = __import__("math", fromlist=["sqrt"])
+modul = matematiques.sqrt(x * x + y * y)
+print("Mòdul del vector:", modul)   
+
 # Exercici 2 - Bàsic. Conversions reutilitzables
 # Importa conversions amb l'àlies conv i utilitza les seves funcions.
 # Converteix cada temperatura a kelvins i cada tensió a volts.
@@ -23,6 +27,12 @@ temperatures = [-10.0, 0.0, 25.0]
 tensions_mv = [0, 3300, 5000]
 # TODO: obtén i mostra dues llistes amb les conversions.
 
+conv = __import__("conversions", fromlist=["celsius_a_kelvin", "milivolts_a_volts"])
+kelvins = [conv.celsius_a_kelvin(t) for t in temperatures]
+volts = [conv.milivolts_a_volts(v) for v in tensions_mv]
+print("Temperatutres en kelvins:", kelvins)
+print("Tensions en volts:", volts)
+
 # Exercici 3 - Intermedi. Resum d'una xarxa de sensors
 # Importa únicament mitjana del mòdul sensors.
 # Crea un diccionari de mitjanes amb els mateixos identificadors que dades.
@@ -30,6 +40,10 @@ tensions_mv = [0, 3300, 5000]
 # El mòdul sensors ja defineix el tractament de la llista buida.
 dades = {"T1": [20.0, 22.0], "T2": [18.0], "T3": []}
 # TODO: reutilitza la funció importada per a cada sensor.
+
+math = __import__("sensors", fromlist=["mitjana"])
+mitjanes = {sensor: math.mitjana(lectures) for sensor, lectures in dades.items()}
+print("Mitjanes dels sensors:", mitjanes)
 
 # Exercici 4 - Repte opcional. Un programa reutilitzable
 # Defineix informe_sensor(nom, lectures) que retorni un diccionari amb
@@ -42,3 +56,29 @@ dades = {"T1": [20.0, 22.0], "T2": [18.0], "T3": []}
 # Protegeix TOTES les demostracions del fitxer amb __name__ == '__main__'.
 # En importar el fitxer no s'ha de mostrar cap sortida.
 # TODO: reorganitza les demostracions dels exercicis 1–3 dins de main().
+
+def main():
+    # Exercici 1
+    x = 3.0
+    y = 4.0
+    matematiques = __import__("math", fromlist=["sqrt"])
+    modul = matematiques.sqrt(x * x + y * y)
+    print("Mòdul del vector:", modul)   
+
+    # Exercici 2
+    temperatures = [-10.0, 0.0, 25.0]
+    tensions_mv = [0, 3300, 5000]
+    conv = __import__("conversions", fromlist=["celsius_a_kelvin", "milivolts_a_volts"])
+    kelvins = [conv.celsius_a_kelvin(t) for t in temperatures]
+    volts = [conv.milivolts_a_volts(v) for v in tensions_mv]
+    print("Temperatutres en kelvins:", kelvins)
+    print("Tensions en volts:", volts)
+
+    # Exercici 3
+    dades = {"T1": [20.0, 22.0], "T2": [18.0], "T3": []}
+    math = __import__("sensors", fromlist=["mitjana"])
+    mitjanes = {sensor: math.mitjana(lectures) for sensor, lectures in dades.items()}
+    print("Mitjanes dels sensors:", mitjanes)
+
+if __name__ == "__main__":
+    main()
