@@ -88,3 +88,4 @@ with TemporaryDirectory() as carpeta:
 # Rebutgem una lectura errònia abans d'incorporar-la a l'estat del sistema.
 # Ampliació: excepcions pròpies, fora de la sessió.
 # Pràctica: 01_excepcions_exercicis.py.
+
